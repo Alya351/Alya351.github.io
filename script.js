@@ -483,8 +483,8 @@ if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
       `${k(pad("github", 10))}${link("https://github.com/Alya351", "github.com/Alya351")}`,
     ].join("\n"),
     cv: () => {
-      const f = L("assets/CV_KIEMDE_Alya_FR.pdf", "assets/CV_KIEMDE_Alya_EN.pdf");
-      return `📄 ${link(f, f.split("/").pop())}`;
+      const f = L("assets/CV_KIEMDE_Alya_FR.pdf?v=2", "assets/CV_KIEMDE_Alya_EN.pdf");
+      return `📄 ${link(f, f.split("/").pop().split("?")[0])}`;
     },
     matrix: () => {
       if (!reduceMotion) matrixRain();
