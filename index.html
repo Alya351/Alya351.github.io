@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -85,6 +85,7 @@
           </a>
         </div>
       </div>
+      <div class="weave weave-hero" aria-hidden="true"></div>
       <a href="#about" class="scroll-hint" aria-label="Défiler">
         <span class="mouse"><span class="wheel"></span></span>
       </a>
@@ -419,6 +420,42 @@
       </div>
     </section>
 
+    <!-- ============ TERMINAL ============ -->
+    <section class="section console-section" id="console">
+      <div class="container console-grid">
+        <div class="console-intro reveal">
+          <span class="console-kicker">~/alya $</span>
+          <h2>
+            <span class="fr">Vous préférez la ligne de commande ?</span>
+            <span class="en">Prefer the command line?</span>
+          </h2>
+          <p>
+            <span class="fr">Ingénieure systèmes oblige : interrogez-moi directement dans le terminal. Tapez <code>help</code> ou cliquez sur une commande.</span>
+            <span class="en">Systems engineer, after all: ask me directly in the terminal. Type <code>help</code> or click a command.</span>
+          </p>
+          <div class="console-chips" id="consoleChips">
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="skills">skills</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="contact">contact</button>
+            <button type="button" data-cmd="sudo hire alya">sudo hire alya</button>
+          </div>
+        </div>
+
+        <div class="terminal reveal" id="terminal">
+          <div class="term-bar">
+            <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+            <span class="term-title">alya@isge-bf: ~</span>
+          </div>
+          <div class="term-body" id="termBody" aria-live="polite"></div>
+          <form class="term-input" id="termForm" autocomplete="off">
+            <label for="termIn" class="term-prompt">alya@isge-bf:~$</label>
+            <input id="termIn" type="text" spellcheck="false" autocapitalize="off" aria-label="Commande / Command" />
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PARCOURS ============ -->
     <section class="section section-dark" id="journey">
       <div class="container">
@@ -563,8 +600,13 @@
   </main>
 
   <footer class="footer">
+    <div class="weave" aria-hidden="true"></div>
     <div class="container footer-inner">
       <a href="#home" class="logo">Alya Kiemde</a>
+      <p class="footer-weave-note">
+        <span class="fr">Motif inspiré du Faso Dan Fani, le pagne tissé du Burkina</span>
+        <span class="en">Pattern inspired by Faso Dan Fani, Burkina's woven cloth</span>
+      </p>
       <p>© <span id="year">2026</span> Alya KIEMDE · Ouagadougou, Burkina Faso</p>
     </div>
   </footer>
@@ -573,6 +615,6 @@
     <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
   </a>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
