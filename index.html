@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
 
@@ -85,7 +85,6 @@
           </a>
         </div>
       </div>
-      <div class="weave weave-hero" aria-hidden="true"></div>
       <a href="#about" class="scroll-hint" aria-label="Défiler">
         <span class="mouse"><span class="wheel"></span></span>
       </a>
@@ -438,20 +437,26 @@
             <button type="button" data-cmd="skills">skills</button>
             <button type="button" data-cmd="projects">projects</button>
             <button type="button" data-cmd="contact">contact</button>
+            <button type="button" data-cmd="matrix">matrix</button>
             <button type="button" data-cmd="sudo hire alya">sudo hire alya</button>
           </div>
         </div>
 
-        <div class="terminal reveal" id="terminal">
+        <div class="terminal-wrap reveal">
+        <div class="terminal" id="terminal">
           <div class="term-bar">
-            <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-            <span class="term-title">alya@isge-bf: ~</span>
+            <button type="button" class="term-dot" id="termClose" aria-label="Fermer / Close"></button><span class="term-dot"></span><span class="term-dot"></span>
+            <span class="term-title">alya — portfolio.sh</span>
           </div>
-          <div class="term-body" id="termBody" aria-live="polite"></div>
+          <div class="term-screen">
+            <div class="term-body" id="termBody" aria-live="polite"></div>
+            <canvas class="term-matrix" id="termMatrix" aria-hidden="true"></canvas>
+          </div>
           <form class="term-input" id="termForm" autocomplete="off">
-            <label for="termIn" class="term-prompt">alya@isge-bf:~$</label>
+            <label for="termIn" class="term-prompt">❯</label>
             <input id="termIn" type="text" spellcheck="false" autocapitalize="off" aria-label="Commande / Command" />
           </form>
+        </div>
         </div>
       </div>
     </section>
@@ -600,13 +605,8 @@
   </main>
 
   <footer class="footer">
-    <div class="weave" aria-hidden="true"></div>
     <div class="container footer-inner">
       <a href="#home" class="logo">Alya Kiemde</a>
-      <p class="footer-weave-note">
-        <span class="fr">Motif inspiré du Faso Dan Fani, le pagne tissé du Burkina</span>
-        <span class="en">Pattern inspired by Faso Dan Fani, Burkina's woven cloth</span>
-      </p>
       <p>© <span id="year">2026</span> Alya KIEMDE · Ouagadougou, Burkina Faso</p>
     </div>
   </footer>
@@ -615,6 +615,6 @@
     <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
   </a>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

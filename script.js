@@ -225,115 +225,272 @@ if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
   });
 }
 
-// ---------- Terminal interactif ----------
+// ============================================================
+// MOTION DESIGN
+// ============================================================
+
+// ---------- Nom découpé en lettres animées ----------
+(function splitName() {
+  const el = document.querySelector(".hero-name");
+  if (!el || reduceMotion) return;
+  const text = el.textContent.trim();
+  el.setAttribute("aria-label", text);
+  let d = 0;
+  el.innerHTML = text.split(" ").map((word) =>
+    `<span class="word" aria-hidden="true">${[...word].map((c) => `<span class="ch" style="--d:${d++}">${c}</span>`).join("")}</span>`
+  ).join(" ");
+  el.classList.add("split");
+  setTimeout(() => el.classList.add("done"), 200 + d * 55 + 900);
+})();
+
+// ---------- Apparition en cascade des éléments d'une même grille ----------
+document.querySelectorAll(".reveal").forEach((el) => {
+  const siblings = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
+  const i = siblings.indexOf(el);
+  if (siblings.length < 2 || reduceMotion) return;
+  const delay = (i % 4) * 120;
+  el.style.transitionDelay = delay + "ms";
+  // On retire le délai une fois apparu, pour garder des survols réactifs
+  el.addEventListener("transitionend", () => { el.style.transitionDelay = ""; }, { once: true });
+});
+
+// ---------- Titres fantômes qui glissent au défilement ----------
+const ghosts = [...document.querySelectorAll(".ghost")];
+function moveGhosts() {
+  if (reduceMotion) return;
+  const vh = window.innerHeight;
+  ghosts.forEach((g, i) => {
+    const r = g.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) return;
+    const p = (r.top + r.height / 2 - vh / 2) / vh; // -0.5 … 0.5
+    g.style.setProperty("--gx", `${p * (i % 2 ? -140 : 140)}px`);
+  });
+}
+window.addEventListener("scroll", moveGhosts, { passive: true });
+moveGhosts();
+
+if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+  // ---------- Boutons « aimantés » qui suivent la souris ----------
+  document.querySelectorAll(".btn, .hero-social a, .plink").forEach((b) => {
+    b.addEventListener("mousemove", (e) => {
+      const r = b.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      b.style.transform = `translate(${x * .25}px, ${y * .35}px)`;
+    });
+    b.addEventListener("mouseleave", () => { b.style.transform = ""; });
+  });
+
+  // ---------- Halo qui suit la souris sur les cartes projet ----------
+  document.querySelectorAll(".project").forEach((p) => {
+    p.addEventListener("mousemove", (e) => {
+      const r = p.getBoundingClientRect();
+      p.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      p.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+}
+
+// ============================================================
+// TERMINAL INTERACTIF
+// ============================================================
 (function terminal() {
+  const term = document.getElementById("terminal");
   const body = document.getElementById("termBody");
   const form = document.getElementById("termForm");
   const input = document.getElementById("termIn");
-  if (!body || !form) return;
+  if (!term) return;
 
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const L = (fr, en) => (root.lang === "en" ? en : fr);
-  const link = (href, text) => `<a href="${href}"${href.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${text}</a>`;
+  const link = (href, text) => `<a href="${href}"${href.startsWith("#") || href.startsWith("assets") ? "" : ' target="_blank" rel="noopener"'}>${text}</a>`;
+  const k = (s) => `<span class="k">${s}</span>`;
+  const pad = (s, n) => s + " ".repeat(Math.max(1, n - s.length));
 
+  // Affiche un bloc ligne par ligne, avec un léger décalage entre chaque ligne
+  function print(html, cls = "") {
+    html.split("\n").forEach((line, i) => {
+      const div = document.createElement("div");
+      div.className = "line " + cls;
+      div.style.setProperty("--ld", `${i * 45}ms`);
+      div.innerHTML = line || "&nbsp;";
+      body.appendChild(div);
+    });
+    body.scrollTop = body.scrollHeight;
+    return body.lastChild;
+  }
+
+  // ---------- Effets ----------
+  function matrixRain() {
+    const cv = document.getElementById("termMatrix");
+    const ctx = cv.getContext("2d");
+    const r = cv.getBoundingClientRect();
+    cv.width = r.width; cv.height = r.height;
+    const size = 14, cols = Math.ceil(r.width / size);
+    const drops = Array.from({ length: cols }, () => Math.random() * -20);
+    const glyphs = "01ALYAKIEMDE<>{}[]=+*/#アカサタナ".split("");
+    cv.classList.add("on");
+    const start = performance.now();
+    (function frame(t) {
+      ctx.fillStyle = "rgba(18,22,29,.18)";
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.font = `${size}px Consolas, monospace`;
+      drops.forEach((y, i) => {
+        ctx.fillStyle = Math.random() > .92 ? "#ffd29a" : "#ff9505";
+        ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * size, y * size);
+        drops[i] = y * size > cv.height && Math.random() > .95 ? 0 : y + 1;
+      });
+      if (t - start < 3800) requestAnimationFrame(frame);
+      else { cv.classList.remove("on"); setTimeout(() => ctx.clearRect(0, 0, cv.width, cv.height), 600); }
+    })(start);
+  }
+
+  function confetti() {
+    const cv = document.createElement("canvas");
+    cv.className = "confetti";
+    document.body.appendChild(cv);
+    const ctx = cv.getContext("2d");
+    cv.width = innerWidth; cv.height = innerHeight;
+    const o = term.getBoundingClientRect();
+    const colors = ["#ff9505", "#ffb347", "#ffffff", "#28c840", "#242a35", "#febc2e"];
+    const bits = Array.from({ length: 160 }, () => ({
+      x: o.left + o.width / 2, y: o.top + 40,
+      vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4,
+      w: 6 + Math.random() * 6, h: 4 + Math.random() * 4,
+      r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+      c: colors[(Math.random() * colors.length) | 0],
+    }));
+    const start = performance.now();
+    (function frame(t) {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      bits.forEach((b) => {
+        b.vy += .35; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r);
+        ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.restore();
+      });
+      if (t - start < 3200) requestAnimationFrame(frame); else cv.remove();
+    })(start);
+  }
+
+  // ---------- Commandes ----------
   const commands = {
-    help: () => L(
-`Commandes disponibles :
-  <span class="k">whoami</span>      qui suis-je ?
-  <span class="k">skills</span>      mes compétences
-  <span class="k">projects</span>    mes projets
-  <span class="k">experience</span>  mes stages
-  <span class="k">awards</span>      distinctions
-  <span class="k">contact</span>     me joindre
-  <span class="k">cv</span>          télécharger mon CV
-  <span class="k">lang</span>        passer en anglais
-  <span class="k">clear</span>       effacer l'écran`,
-`Available commands:
-  <span class="k">whoami</span>      who am I?
-  <span class="k">skills</span>      my skills
-  <span class="k">projects</span>    my projects
-  <span class="k">experience</span>  my internships
-  <span class="k">awards</span>      achievements
-  <span class="k">contact</span>     reach me
-  <span class="k">cv</span>          download my résumé
-  <span class="k">lang</span>        switch to French
-  <span class="k">clear</span>       clear the screen`),
+    help: () => [
+      L("Commandes disponibles :", "Available commands:"),
+      `  ${k(pad("whoami", 12))}${L("qui suis-je ?", "who am I?")}`,
+      `  ${k(pad("skills", 12))}${L("mes compétences", "my skills")}`,
+      `  ${k(pad("projects", 12))}${L("mes projets", "my projects")}`,
+      `  ${k(pad("experience", 12))}${L("mes stages", "my internships")}`,
+      `  ${k(pad("awards", 12))}${L("distinctions", "achievements")}`,
+      `  ${k(pad("contact", 12))}${L("me joindre", "reach me")}`,
+      `  ${k(pad("cv", 12))}${L("télécharger mon CV", "download my résumé")}`,
+      `  ${k(pad("matrix", 12))}${L("plonger dans le code", "dive into the code")}`,
+      `  ${k(pad("joke", 12))}${L("une blague de dev", "a dev joke")}`,
+      `  ${k(pad("lang", 12))}${L("switch to English", "passer en français")}`,
+      `  ${k(pad("clear", 12))}${L("effacer l'écran", "clear the screen")}`,
+      `<span class="dim">${L("Astuce : ↑ pour l'historique, Tab pour compléter.", "Tip: ↑ for history, Tab to autocomplete.")}</span>`,
+    ].join("\n"),
     whoami: () => L(
-`<span class="k">Alya KIEMDE</span>, élève ingénieure en Génie des Systèmes Numériques
-ISGE-BF · Ouagadougou, Burkina Faso 🇧🇫
-Web, mobile et IA, pensés pour les réalités locales.`,
-`<span class="k">Alya KIEMDE</span>, Digital Systems Engineering student
-ISGE-BF · Ouagadougou, Burkina Faso 🇧🇫
-Web, mobile and AI, designed for local realities.`),
-    skills: () =>
-`<span class="k">web</span>      HTML · CSS · JavaScript · PHP · React
-<span class="k">mobile</span>   Flutter · Dart
-<span class="k">ai</span>       Python · NLP · PyTorch · Whisper · FAISS
-<span class="k">backend</span>  FastAPI · MySQL · SQLite · Docker
-<span class="k">systems</span>  ${L("Réseaux · Embarqué & IoT", "Networking · Embedded & IoT")}`,
-    projects: () =>
-`<span class="k">PREVIA</span>                ${L("IA & web, projet phare", "AI & web, featured")}
-<span class="k">UniMall</span>               ${L("e-commerce multi-rôles", "multi-role e-commerce")}
-<span class="k">JobHunter AI</span>          ${L("veille d'offres + matching IA", "job feeds + AI matching")}
-<span class="k">Audio Sémantique</span>      ${L("recherche vocale en langues nationales", "voice search in national languages")}
-<span class="k">Yikri</span>                 ${L("tuteur IA hors ligne", "offline AI tutor")}
-<span class="k">TontineBF</span>             ${L("épargne collective en ligne", "online community savings")}
-<span class="k">NAK 2025</span>              ${L("accréditations de festival (Java)", "festival accreditation (Java)")}
-<span class="dim">→ ${link("#portfolio", L("voir le portfolio", "see the portfolio"))}</span>`,
+      `${k("Alya KIEMDE")}\nÉlève ingénieure en Génie des Systèmes Numériques\n📍 Ouagadougou, Burkina Faso 🇧🇫\nWeb, mobile et IA, pensés pour les réalités locales.`,
+      `${k("Alya KIEMDE")}\nDigital Systems Engineering student\n📍 Ouagadougou, Burkina Faso 🇧🇫\nWeb, mobile and AI, designed for local realities.`),
+    skills: () => [
+      `${k(pad("web", 9))}HTML · CSS · JavaScript · PHP · React`,
+      `${k(pad("mobile", 9))}Flutter · Dart`,
+      `${k(pad("ai", 9))}Python · NLP · PyTorch · Whisper · FAISS`,
+      `${k(pad("backend", 9))}FastAPI · MySQL · SQLite · Docker`,
+      `${k(pad("systems", 9))}${L("Réseaux · Embarqué & IoT", "Networking · Embedded & IoT")}`,
+    ].join("\n"),
+    projects: () => [
+      `${k(pad("PREVIA", 18))}${L("vidéosurveillance IA, projet phare", "AI video surveillance, featured")}`,
+      `${k(pad("UniMall", 18))}${L("e-commerce multi-rôles", "multi-role e-commerce")}`,
+      `${k(pad("JobHunter AI", 18))}${L("veille d'offres + matching IA", "job feeds + AI matching")}`,
+      `${k(pad("Audio Sémantique", 18))}${L("recherche vocale en langues nationales", "voice search in national languages")}`,
+      `${k(pad("Yikri", 18))}${L("tuteur IA hors ligne", "offline AI tutor")}`,
+      `${k(pad("TontineBF", 18))}${L("épargne collective en ligne", "online community savings")}`,
+      `${k(pad("NAK 2025", 18))}${L("accréditations de festival (Java)", "festival accreditation (Java)")}`,
+      `<span class="dim">→ ${link("#portfolio", L("voir le portfolio", "see the portfolio"))}</span>`,
+    ].join("\n"),
     experience: () => L(
-`<span class="k">2025</span>  Stagiaire réseaux · Vivendi Africa
-<span class="k">2024</span>  Stagiaire technicienne · SANCFIS FASO`,
-`<span class="k">2025</span>  Network intern · Vivendi Africa
-<span class="k">2024</span>  Technician intern · SANCFIS FASO`),
-    awards: () =>
-`🏆 Orange Summer Challenge 2026
-🏆 Hackathon CITADEL 2026
-🏆 UNESCO Youth Hackathon 2026
-🎓 ${L("Anglais intensif, Accra 2025", "Intensive English, Accra 2025")}`,
-    contact: () =>
-`<span class="k">email</span>     ${link("mailto:alyakiemde@gmail.com", "alyakiemde@gmail.com")}
-<span class="k">whatsapp</span>  ${link("https://wa.me/22651234357", "+226 51 23 43 57")}
-<span class="k">linkedin</span>  ${link("https://www.linkedin.com/in/banyala-latifa-alya-kiemde-314542316/", "Alya Kiemde")}
-<span class="k">github</span>    ${link("https://github.com/Alya351", "github.com/Alya351")}`,
+      `${k("2025")}  Stagiaire réseaux · Vivendi Africa\n${k("2024")}  Stagiaire technicienne · SANCFIS FASO`,
+      `${k("2025")}  Network intern · Vivendi Africa\n${k("2024")}  Technician intern · SANCFIS FASO`),
+    awards: () => `🏆 Orange Summer Challenge 2026\n🏆 Hackathon CITADEL 2026\n🏆 UNESCO Youth Hackathon 2026\n🎓 ${L("Anglais intensif, Accra 2025", "Intensive English, Accra 2025")}`,
+    contact: () => [
+      `${k(pad("email", 10))}${link("mailto:alyakiemde@gmail.com", "alyakiemde@gmail.com")}`,
+      `${k(pad("whatsapp", 10))}${link("https://wa.me/22651234357", "+226 51 23 43 57")}`,
+      `${k(pad("linkedin", 10))}${link("https://www.linkedin.com/in/banyala-latifa-alya-kiemde-314542316/", "Alya Kiemde")}`,
+      `${k(pad("github", 10))}${link("https://github.com/Alya351", "github.com/Alya351")}`,
+    ].join("\n"),
     cv: () => {
       const f = L("assets/CV_KIEMDE_Alya_FR.pdf", "assets/CV_KIEMDE_Alya_EN.pdf");
-      return `${L("Mon CV :", "My résumé:")} ${link(f, f.split("/").pop())}`;
+      return `📄 ${link(f, f.split("/").pop())}`;
     },
-    lang: () => { setLang(root.lang === "fr" ? "en" : "fr"); return L("Langue : français ✓", "Language: English ✓"); },
+    matrix: () => {
+      if (!reduceMotion) matrixRain();
+      return `<span class="ok">${L("Plongée dans le code…", "Diving into the code…")}</span>`;
+    },
+    joke: () => {
+      const jokes = L(
+        ["Pourquoi les devs confondent Halloween et Noël ?\nParce que OCT 31 == DEC 25. 🎃🎄",
+         "Il y a 10 sortes de personnes :\ncelles qui comprennent le binaire, et les autres.",
+         "« Ça marche sur ma machine. »\n— Chaque développeur, au moins une fois."],
+        ["Why do devs mix up Halloween and Christmas?\nBecause OCT 31 == DEC 25. 🎃🎄",
+         "There are 10 kinds of people:\nthose who understand binary, and those who don't.",
+         "\"It works on my machine.\"\n— Every developer, at least once."]);
+      return jokes[(Math.random() * jokes.length) | 0];
+    },
+    lang: () => { setLang(root.lang === "fr" ? "en" : "fr"); return `<span class="ok">✓</span> ${L("Langue : français", "Language: English")}`; },
     date: () => new Date().toLocaleString(L("fr-FR", "en-GB")),
-    ls: () => "about.txt  projects/  cv.pdf  " + L("reves.md", "dreams.md"),
+    ls: () => `about.txt  projects/  cv.pdf  ${L("idees.md", "ideas.md")}`,
     clear: () => { body.innerHTML = ""; return null; },
     bonjour: () => L("I ni ce ! 👋 Bienvenue sur mon portfolio.", "I ni ce! 👋 Welcome to my portfolio."),
   };
-  commands.hello = commands.hi = commands.salut = commands.bonjour;
-  commands.projets = commands.projects;
-  commands["compétences"] = commands.competences = commands.skills;
+  Object.assign(commands, {
+    hello: commands.bonjour, hi: commands.bonjour, salut: commands.bonjour,
+    projets: commands.projects, competences: commands.skills, "compétences": commands.skills, blague: commands.joke,
+  });
 
-  function print(html, cls = "") {
-    const div = document.createElement("div");
-    div.className = "line " + cls;
-    div.innerHTML = html;
-    body.appendChild(div);
-    body.scrollTop = body.scrollHeight;
+  // ---------- Démarrage animé ----------
+  let booted = false, bootTimer = null;
+  const bar = (p) => `[${"█".repeat(Math.round(p / 5))}${"░".repeat(20 - Math.round(p / 5))}] ${p}%`;
+  function bootEnd(progressLine) {
+    clearInterval(bootTimer);
+    if (progressLine) progressLine.innerHTML = `<span class="dim">${bar(100)}</span>`;
+    print(`<span class="ok">✓</span> ${L("7 projets · 3 hackathons · 2 stages chargés", "7 projects · 3 hackathons · 2 internships loaded")}\n${L("Bienvenue ! Tapez <code>help</code> ou cliquez sur une commande.", "Welcome! Type <code>help</code> or click a command.")}`);
+  }
+  let finishBoot = () => {};
+  function boot() {
+    if (booted) return;
+    booted = true;
+    print(`<span class="dim">${L("Initialisation du portfolio…", "Booting portfolio…")}</span>`);
+    const line = print(`<span class="dim">${bar(0)}</span>`);
+    let p = 0, done = false;
+    finishBoot = () => { if (!done) { done = true; bootEnd(line); } };
+    if (reduceMotion) return finishBoot();
+    bootTimer = setInterval(() => {
+      p = Math.min(100, p + 4 + ((Math.random() * 9) | 0));
+      line.innerHTML = `<span class="dim">${bar(p)}</span>`;
+      if (p >= 100) finishBoot();
+    }, 70);
   }
 
+  // ---------- Exécution ----------
   const history = [];
   let hIndex = 0;
-
-  let runBefore = () => {};
   function run(raw) {
-    runBefore();
+    boot(); finishBoot();
     const cmd = raw.trim();
-    print(`<span class="p">$</span> ${esc(cmd)}`, "cmd");
+    print(`<span class="p">❯</span> ${esc(cmd)}`, "cmd");
     if (!cmd) return;
     history.push(cmd); hIndex = history.length;
     const name = cmd.toLowerCase().split(/\s+/)[0];
     let out;
     if (name === "sudo") {
-      out = /hire/i.test(cmd)
-        ? L(`[sudo] ${L("mot de passe", "password")} : ********\n✔ Accès accordé. Je suis disponible pour un <span class="k">stage</span> ou un <span class="k">emploi</span>.\n→ ${link("#contact", "Écrivez-moi")}`,
-            `[sudo] password: ********\n✔ Access granted. I'm available for an <span class="k">internship</span> or a <span class="k">job</span>.\n→ ${link("#contact", "Get in touch")}`)
-        : L("Permission refusée. Essayez plutôt <code>sudo hire alya</code> 😉", "Permission denied. Try <code>sudo hire alya</code> instead 😉");
+      if (/hire/i.test(cmd)) {
+        if (!reduceMotion) confetti();
+        out = L(
+          `[sudo] mot de passe : ********\n<span class="ok">✓ Accès accordé.</span>\nDisponible pour un ${k("stage")} ou un ${k("emploi")} 🎉\n→ ${link("#contact", "Écrivez-moi")}`,
+          `[sudo] password: ********\n<span class="ok">✓ Access granted.</span>\nAvailable for an ${k("internship")} or a ${k("job")} 🎉\n→ ${link("#contact", "Get in touch")}`);
+      } else {
+        out = L("Permission refusée. Essayez plutôt <code>sudo hire alya</code> 😉", "Permission denied. Try <code>sudo hire alya</code> instead 😉");
+      }
     } else if (name === "echo") {
       out = esc(cmd.slice(5));
     } else if (commands[name]) {
@@ -341,7 +498,7 @@ Web, mobile and AI, designed for local realities.`),
     } else {
       out = `<span class="err">${esc(name)}: ${L("commande introuvable", "command not found")}</span>. ${L("Tapez", "Type")} <code>help</code>.`;
     }
-    if (out !== null && out !== undefined) print(out);
+    if (out != null) print(out);
   }
 
   form.addEventListener("submit", (e) => { e.preventDefault(); run(input.value); input.value = ""; });
@@ -353,29 +510,37 @@ Web, mobile and AI, designed for local realities.`),
       if (match) { input.value = match; e.preventDefault(); }
     }
   });
-  document.getElementById("terminal").addEventListener("click", (e) => {
-    if (!e.target.closest("a") && !window.getSelection().toString()) input.focus({ preventScroll: true });
+  term.addEventListener("click", (e) => {
+    if (!e.target.closest("a, button") && !window.getSelection().toString()) input.focus({ preventScroll: true });
   });
-  document.querySelectorAll("#consoleChips button").forEach((b) =>
-    b.addEventListener("click", () => run(b.dataset.cmd)));
+  document.querySelectorAll("#consoleChips button").forEach((b) => b.addEventListener("click", () => run(b.dataset.cmd)));
 
-  // Message d'accueil, écrit au moment où le terminal apparaît
-  // (affiché tout de suite si le visiteur tape une commande avant la fin)
-  const bootLines = () => [
-    `<span class="dim">${L("Connexion à isge-bf… ok", "Connecting to isge-bf… ok")}</span>`,
-    L("Bienvenue ! Tapez <code>help</code> pour commencer.", "Welcome! Type <code>help</code> to get started."),
-  ];
-  let bootStep = 0;
-  function bootNext() {
-    const lines = bootLines();
-    if (bootStep < lines.length) print(lines[bootStep++]);
+  // Le bouton rouge « ferme » la fenêtre… qui revient aussitôt
+  document.getElementById("termClose").addEventListener("click", () => {
+    if (term.classList.contains("closing")) return;
+    term.style.transform = "";
+    term.classList.add("closing");
+    setTimeout(() => {
+      term.classList.remove("closing");
+      term.classList.add("comeback");
+      print(L("Bien essayé 😄 Ce terminal ne se ferme pas si facilement.", "Nice try 😄 This terminal doesn't close that easily."));
+      setTimeout(() => term.classList.remove("comeback"), 800);
+    }, reduceMotion ? 0 : 900);
+  });
+
+  // Inclinaison 3D légère qui suit la souris
+  if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+    term.addEventListener("mousemove", (e) => {
+      if (term.classList.contains("closing")) return;
+      const r = term.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      term.style.transform = `rotateX(${-y * 5}deg) rotateY(${x * 6}deg)`;
+    });
+    term.addEventListener("mouseleave", () => { term.style.transform = ""; });
   }
-  function bootAll() { while (bootStep < bootLines().length) bootNext(); }
-  runBefore = bootAll;
+
   const bootObserver = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    bootObserver.disconnect();
-    bootLines().forEach((_, i) => setTimeout(bootNext, reduceMotion ? 0 : 350 + i * 550));
+    if (e.isIntersecting) { bootObserver.disconnect(); boot(); }
   }, { threshold: 0.4 });
   bootObserver.observe(body);
 })();
