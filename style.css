@@ -453,6 +453,7 @@ html[lang="en"] .project-featured::before { content: "★ Featured"; }
 }
 a.contact-card:hover { border-color: var(--accent); transform: translateX(6px); }
 .ci-icon { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,149,5,.14); color: var(--accent); font-size: 1.3rem; flex-shrink: 0; }
+.ci-li { background: rgba(10,102,194,.14); color: #0a66c2; }
 .ci-wa { background: rgba(37,211,102,.15); color: #25d366; }
 .contact-card > span:last-child { display: flex; flex-direction: column; }
 .contact-card strong { font-family: var(--display); font-weight: 400; letter-spacing: .04em; }
