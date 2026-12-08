@@ -662,8 +662,10 @@ html.loading .hero *, html.loading .hero *::before, html.loading .hero *::after 
 }
 
 /* ---------- Icônes qui se dessinent trait par trait ---------- */
-.draw svg:not(.fill) [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1) .2s; }
-.draw.drawn svg:not(.fill) [pathLength] { stroke-dashoffset: 0; }
+/* Visibles par défaut : l'icône n'est effacée qu'à l'instant où son tracé démarre */
+.draw [data-draw] { stroke-dasharray: var(--len); stroke-dashoffset: 0; }
+.draw.prep [data-draw] { stroke-dashoffset: var(--len); transition: none; }
+.draw.drawing [data-draw] { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1) .15s; }
 
 /* ---------- Bouton principal : reflet qui traverse au survol ---------- */
 .btn-accent { position: relative; overflow: hidden; isolation: isolate; }
@@ -754,6 +756,6 @@ html.loading .hero *, html.loading .hero *::before, html.loading .hero *::after 
   .project-img, .section-title h2 { clip-path: none; }
   .ghost { transform: none; }
   .intro { display: none !important; }
-  .draw svg:not(.fill) [pathLength] { stroke-dashoffset: 0; }
+  .draw [data-draw] { stroke-dashoffset: 0; }
   .tl-item.reveal, .tl-item.reveal:nth-child(even) { transform: none; }
 }

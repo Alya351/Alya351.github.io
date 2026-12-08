@@ -269,22 +269,34 @@ if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
   const boxes = document.querySelectorAll(".section-icon, .skill-icon, .achv-icon, .ci-icon, .cover-icon");
   boxes.forEach((box) => {
     const svg = box.matches("svg") ? box : box.querySelector("svg");
-    if (!svg || svg.classList.contains("fill")) return;
-    svg.querySelectorAll("path, rect, circle, line, polyline, polygon").forEach((s) => s.setAttribute("pathLength", "1"));
+    if (!svg || svg.classList.contains("fill") || reduceMotion) return;
+    // On mesure la vraie longueur de chaque trait (fiable sur tous les navigateurs,
+    // contrairement à l'attribut pathLength que Safari ignore sur les rectangles et cercles).
+    // Si une mesure échoue, l'icône reste simplement affichée sans animation.
+    const shapes = [...svg.querySelectorAll("path, rect, circle, line, polyline, polygon")];
+    const lengths = shapes.map((s) => { try { return s.getTotalLength(); } catch (e) { return 0; } });
+    if (!shapes.length || lengths.some((l) => !(l > 0) || !isFinite(l))) return;
+    shapes.forEach((s, i) => { s.style.setProperty("--len", Math.ceil(lengths[i]) + 1); s.setAttribute("data-draw", ""); });
     box.classList.add("draw");
   });
+  // Efface instantanément puis retrace : l'icône n'est jamais cachée plus d'un instant
+  function play(box) {
+    box.classList.remove("drawing");
+    box.classList.add("prep");
+    box.getBoundingClientRect(); // force le navigateur à appliquer l'état effacé
+    requestAnimationFrame(() => { box.classList.remove("prep"); box.classList.add("drawing"); });
+  }
+  // Déclenché un peu avant que l'icône n'entre à l'écran
   const obs = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("drawn"); obs.unobserve(e.target); }
-  }), { threshold: 0.3 });
+    if (e.isIntersecting) { play(e.target); obs.unobserve(e.target); }
+  }), { rootMargin: "0px 0px 10% 0px" });
   document.querySelectorAll(".draw").forEach((b) => obs.observe(b));
 
   // À chaque changement d'onglet, les icônes du nouvel onglet se redessinent
   document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
     const panel = document.getElementById(tab.dataset.tab);
     if (!panel) return;
-    const icons = panel.querySelectorAll(".draw");
-    icons.forEach((b) => { b.classList.remove("drawn"); obs.unobserve(b); });
-    requestAnimationFrame(() => requestAnimationFrame(() => icons.forEach((b) => b.classList.add("drawn"))));
+    panel.querySelectorAll(".draw").forEach((b) => { obs.unobserve(b); play(b); });
   }));
 })();
 
