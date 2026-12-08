@@ -263,7 +263,8 @@ function moveGhosts() {
     const r = g.getBoundingClientRect();
     if (r.bottom < -100 || r.top > vh + 100) return;
     const p = (r.top + r.height / 2 - vh / 2) / vh; // -0.5 … 0.5
-    g.style.setProperty("--gx", `${p * (i % 2 ? -140 : 140)}px`);
+    const amp = Math.min(140, window.innerWidth * .12);
+    g.style.setProperty("--gx", `${p * (i % 2 ? -amp : amp)}px`);
   });
 }
 window.addEventListener("scroll", moveGhosts, { passive: true });
