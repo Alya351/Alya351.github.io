@@ -384,6 +384,9 @@ html[lang="en"] .fr { display: none !important; }
 .plink:hover svg { transform: translate(2px, -2px); }
 .plink-solid { background: var(--accent); border-color: var(--accent); color: var(--white); }
 .plink-solid:hover { background: #ff8800; border-color: #ff8800; }
+.plink-gh { border-color: var(--line); background: var(--light); }
+.plink-gh svg { font-size: 1.05rem; }
+.plink-gh:hover svg { transform: none; }
 .project-note { font-size: .82rem; color: var(--muted) !important; font-style: italic; }
 
 /* Projet phare */
