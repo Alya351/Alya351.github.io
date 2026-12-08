@@ -10,9 +10,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
+  <script>
+    // Intro animée : met en pause les animations de l'accueil le temps de l'intro
+    // (filet de sécurité : l'intro disparaît d'elle-même après 3 s quoi qu'il arrive)
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("loading");
+      setTimeout(function () { document.documentElement.classList.remove("loading"); }, 3000);
+    }
+  </script>
 </head>
 <body>
+
+  <!-- Intro -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <span class="intro-logo"><span>A</span><span>K</span></span>
+      <span class="intro-bar"><span></span></span>
+    </div>
+  </div>
 
   <!-- Barre de progression de lecture -->
   <div class="progress" id="progress"></div>
@@ -119,11 +135,6 @@
               <div class="photo-ring">
                 <img src="assets/photo.jpeg?v=2" alt="Portrait d'Alya KIEMDE" />
               </div>
-              <span class="photo-badge">
-                <span class="dot"></span>
-                <span class="fr">Ouverte aux stages &amp; bourses</span>
-                <span class="en">Open to internships &amp; scholarships</span>
-              </span>
             </div>
             <div class="about-text">
               <h3>Alya KIEMDE <small><span class="dash">— </span><span class="fr">Développement, IA &amp; Systèmes/Réseaux</span><span class="en">Software, AI &amp; Systems/Networks</span></small></h3>
@@ -615,6 +626,6 @@
     <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
   </a>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

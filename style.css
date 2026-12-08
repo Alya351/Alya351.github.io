@@ -258,13 +258,6 @@ html[lang="en"] .fr { display: none !important; }
   border: 6px solid var(--white); background: var(--white);
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.photo-badge {
-  position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); white-space: nowrap;
-  display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
-  background: var(--white); box-shadow: var(--shadow); font-size: .82rem; font-weight: 600;
-}
-.dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.2); animation: pulse 2s infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(34,197,94,.05); } }
 
 .about-text h3 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; margin-bottom: 16px; }
 .about-text h3 small { font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--muted); }
@@ -640,6 +633,64 @@ a.contact-card:hover .ci-icon { transform: scale(1.12) rotate(-8deg); }
 .hero-social a svg, .btn svg { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
 .hero-social a:hover svg { transform: scale(1.15); }
 
+/* ---------- Intro au chargement ---------- */
+.intro { display: none; }
+html.loading .intro, .intro.leaving {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 300;
+  background: radial-gradient(600px 400px at 50% 60%, rgba(255,149,5,.12), transparent 70%), var(--night);
+}
+.intro.leaving { animation: introOut .9s cubic-bezier(.77,0,.18,1) forwards; }
+@keyframes introOut { to { clip-path: inset(0 0 100% 0); } }
+.intro-inner { display: grid; justify-items: center; gap: 22px; }
+.intro-logo { display: flex; gap: 4px; font-family: var(--display); font-size: 4.2rem; line-height: 1; color: var(--white); }
+.intro-logo span { display: inline-block; opacity: 0; transform: translateY(40px) rotate(-12deg); animation: introLetter .7s cubic-bezier(.3,1.5,.5,1) forwards; }
+.intro-logo span:nth-child(2) { color: var(--accent); animation-delay: .12s; }
+@keyframes introLetter { to { opacity: 1; transform: none; } }
+.intro-bar { width: 140px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
+.intro-bar span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: left; transform: scaleX(0); animation: introBar .9s .2s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes introBar { to { transform: scaleX(1); } }
+/* Les animations de l'accueil attendent la fin de l'intro */
+html.loading .hero *, html.loading .hero *::before, html.loading .hero *::after { animation-play-state: paused !important; }
+
+/* ---------- Liens du menu : soulignement qui glisse ---------- */
+@media (min-width: 821px) {
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.77,0,.18,1);
+  }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
+}
+
+/* ---------- Icônes qui se dessinent trait par trait ---------- */
+.draw svg:not(.fill) [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1) .2s; }
+.draw.drawn svg:not(.fill) [pathLength] { stroke-dashoffset: 0; }
+
+/* ---------- Bouton principal : reflet qui traverse au survol ---------- */
+.btn-accent { position: relative; overflow: hidden; isolation: isolate; }
+.btn-accent::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.btn-accent:hover::before { transform: translateX(120%); transition: transform .8s ease; }
+
+/* ---------- Photo qui flotte doucement ---------- */
+.photo-ring { animation: ringSpin 14s linear infinite, float 6s ease-in-out infinite; }
+@keyframes float { 50% { translate: 0 -10px; } }
+
+/* ---------- Onglets : contenu en cascade ---------- */
+.tab-panel.active .cascade > * { animation: fadeUp .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms); }
+
+/* ---------- Frise : les cartes arrivent depuis leur côté ---------- */
+.tl-item.reveal { transform: translateX(-50px); }
+.tl-item.reveal:nth-child(even) { transform: translateX(50px); }
+.tl-item.reveal.visible { transform: none; }
+@media (max-width: 820px) { .tl-item.reveal, .tl-item.reveal:nth-child(even) { transform: translateX(-24px); } .tl-item.reveal.visible { transform: none; } }
+
+/* ---------- Chiffres : léger rebond à la fin du comptage ---------- */
+.stat-num.pop { animation: statPop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes statPop { 40% { transform: scale(1.18); } }
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
@@ -702,4 +753,7 @@ a.contact-card:hover .ci-icon { transform: scale(1.12) rotate(-8deg); }
   .section-icon::after { transform: translateX(-50%); }
   .project-img, .section-title h2 { clip-path: none; }
   .ghost { transform: none; }
+  .intro { display: none !important; }
+  .draw svg:not(.fill) [pathLength] { stroke-dashoffset: 0; }
+  .tl-item.reveal, .tl-item.reveal:nth-child(even) { transform: none; }
 }

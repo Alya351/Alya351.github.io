@@ -5,6 +5,26 @@
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// ---------- Intro : se retire dès que la page est prête (au moins ~1,1 s pour l'animation) ----------
+const introDone = new Promise((resolve) => {
+  const intro = document.getElementById("intro");
+  if (!root.classList.contains("loading") || !intro) return resolve();
+  const start = performance.now();
+  const finish = () => {
+    setTimeout(() => {
+      if (!root.classList.contains("loading")) return resolve(); // déjà retirée par le filet de sécurité
+      intro.classList.add("leaving");
+      root.classList.remove("loading");
+      resolve();
+      setTimeout(() => intro.classList.remove("leaving"), 950);
+    }, Math.max(0, 1100 - (performance.now() - start)));
+  };
+  if (document.readyState === "complete") finish();
+  else window.addEventListener("load", finish, { once: true });
+  // Le filet de sécurité du <head> retire « loading » après 3 s : on termine aussi dans ce cas
+  setTimeout(() => { if (!root.classList.contains("loading")) resolve(); }, 3100);
+});
+
 // ---------- Langue FR / EN (mémorisée) ----------
 function getSavedLang() {
   try { return localStorage.getItem("lang"); } catch (e) { return null; }
@@ -205,6 +225,7 @@ const counterObserver = new IntersectionObserver((entries) => {
       const p = Math.min((t - start) / dur, 1);
       el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(step);
+      else el.classList.add("pop");
     };
     reduceMotion ? (el.textContent = target) : requestAnimationFrame(step);
     counterObserver.unobserve(el);
@@ -240,8 +261,38 @@ if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
     `<span class="word" aria-hidden="true">${[...word].map((c) => `<span class="ch" style="--d:${d++}">${c}</span>`).join("")}</span>`
   ).join(" ");
   el.classList.add("split");
-  setTimeout(() => el.classList.add("done"), 200 + d * 55 + 900);
+  introDone.then(() => setTimeout(() => el.classList.add("done"), 200 + d * 55 + 900));
 })();
+
+// ---------- Icônes qui se dessinent trait par trait ----------
+(function drawIcons() {
+  const boxes = document.querySelectorAll(".section-icon, .skill-icon, .achv-icon, .ci-icon, .cover-icon");
+  boxes.forEach((box) => {
+    const svg = box.matches("svg") ? box : box.querySelector("svg");
+    if (!svg || svg.classList.contains("fill")) return;
+    svg.querySelectorAll("path, rect, circle, line, polyline, polygon").forEach((s) => s.setAttribute("pathLength", "1"));
+    box.classList.add("draw");
+  });
+  const obs = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("drawn"); obs.unobserve(e.target); }
+  }), { threshold: 0.3 });
+  document.querySelectorAll(".draw").forEach((b) => obs.observe(b));
+
+  // À chaque changement d'onglet, les icônes du nouvel onglet se redessinent
+  document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
+    const panel = document.getElementById(tab.dataset.tab);
+    if (!panel) return;
+    const icons = panel.querySelectorAll(".draw");
+    icons.forEach((b) => { b.classList.remove("drawn"); obs.unobserve(b); });
+    requestAnimationFrame(() => requestAnimationFrame(() => icons.forEach((b) => b.classList.add("drawn"))));
+  }));
+})();
+
+// ---------- Onglets : contenu en cascade ----------
+document.querySelectorAll(".tab-panel .skills-grid, .tab-panel .edu-grid, .tab-panel .info-list").forEach((g) => {
+  g.classList.add("cascade");
+  [...g.children].forEach((c, i) => c.style.setProperty("--i", i));
+});
 
 // ---------- Apparition en cascade des éléments d'une même grille ----------
 document.querySelectorAll(".reveal").forEach((el) => {
