@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alya KIEMDE — Ingénieure Systèmes Numériques</title>
+  <meta name="description" content="Portfolio d'Alya KIEMDE, élève ingénieure en Génie des Systèmes Numériques : développement logiciel, intelligence artificielle, systèmes et réseaux." />
+  <meta name="theme-color" content="#242a35" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23242a35'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black' font-size='38' fill='%23ff9505'>A</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Barre de progression de lecture -->
+  <div class="progress" id="progress"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Alya Kiemde</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active"><span class="fr">Accueil</span><span class="en">Home</span></a>
+        <a href="#about"><span class="fr">À propos</span><span class="en">About</span></a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#journey"><span class="fr">Parcours</span><span class="en">Journey</span></a>
+        <a href="#achievements"><span class="fr">Distinctions</span><span class="en">Achievements</span></a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" aria-label="Changer de langue / Switch language">
+          <span class="fr">EN</span><span class="en">FR</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <canvas id="network" aria-hidden="true"></canvas>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow">
+          <span class="fr">Élève ingénieure</span><span class="en">Engineering student</span>
+        </p>
+        <h1 class="hero-name">Alya Kiemde</h1>
+        <p class="hero-typed">
+          <span class="typed-prefix"><span class="fr">Je conçois</span><span class="en">I build</span></span>
+          <span id="typed" class="typed"></span><span class="caret">|</span>
+        </p>
+        <p class="hero-sub">
+          <span class="fr">Élève ingénieure en Génie des Systèmes Numériques à l'ISGE-BF (Ouagadougou). Je développe des applications web, mobiles et d'intelligence artificielle adaptées aux réalités locales.</span>
+          <span class="en">Digital Systems Engineering student at ISGE-BF (Ouagadougou, Burkina Faso). I build web, mobile and AI applications designed for local realities.</span>
+        </p>
+        <div class="hero-cta">
+          <a href="assets/CV_KIEMDE_Alya_FR.pdf" class="btn btn-glass fr" target="_blank" rel="noopener">
+            <span>Télécharger mon CV</span>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+          </a>
+          <a href="assets/CV_KIEMDE_Alya_EN.pdf" class="btn btn-glass en" target="_blank" rel="noopener">
+            <span>Download résumé</span>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+          </a>
+          <a href="#portfolio" class="btn btn-accent">
+            <span class="fr">Voir mes projets</span><span class="en">See my work</span>
+          </a>
+        </div>
+        <div class="hero-social">
+          <a href="https://github.com/Alya351" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a href="mailto:alyakiemde@gmail.com" aria-label="E-mail">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Défiler">
+        <span class="mouse"><span class="wheel"></span></span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="section-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+          </span>
+          <span class="ghost"><span class="fr">À propos</span><span class="en">About me</span></span>
+          <h2><span class="fr">À propos</span><span class="en">About me</span></h2>
+          <p class="section-sub">
+            <span class="fr">Parcours, compétences et formation.</span>
+            <span class="en">Experience, skills and education.</span>
+          </p>
+        </div>
+
+        <div class="tabs reveal" role="tablist">
+          <button class="tab active" data-tab="tab-about" role="tab"><span class="fr">À propos</span><span class="en">About</span></button>
+          <button class="tab" data-tab="tab-skills" role="tab"><span class="fr">Compétences</span><span class="en">Skills</span></button>
+          <button class="tab" data-tab="tab-education" role="tab"><span class="fr">Formation</span><span class="en">Education</span></button>
+          <span class="tab-indicator" id="tabIndicator"></span>
+        </div>
+
+        <!-- Onglet : À propos -->
+        <div class="tab-panel active" id="tab-about">
+          <div class="about-grid">
+            <div class="about-photo">
+              <div class="photo-ring">
+                <img src="assets/photo.jpeg" alt="Portrait d'Alya KIEMDE" />
+              </div>
+              <span class="photo-badge">
+                <span class="dot"></span>
+                <span class="fr">Ouverte aux stages &amp; bourses</span>
+                <span class="en">Open to internships &amp; scholarships</span>
+              </span>
+            </div>
+            <div class="about-text">
+              <h3>Alya KIEMDE <small>— <span class="fr">Développement, IA &amp; Systèmes/Réseaux</span><span class="en">Software, AI &amp; Systems/Networks</span></small></h3>
+              <p>
+                <span class="fr">Après un DTS en Réseaux et Télécommunications, j'ai élargi mon champ vers le développement logiciel et l'intelligence artificielle. Vidéosurveillance intelligente, recherche vocale en langues nationales, éducation hors ligne, simulation médicale : je m'intéresse aux technologies qui fonctionnent là où les conditions sont difficiles et qui servent concrètement les gens.</span>
+                <span class="en">After a technical degree in Networks and Telecommunications, I expanded into software development and artificial intelligence. Smart video surveillance, voice search in national languages, offline-first education, medical simulation: I care about technology that works where conditions are hard and genuinely serves people.</span>
+              </p>
+              <ul class="info-list">
+                <li><span class="k"><span class="fr">Localisation</span><span class="en">Location</span></span><span class="v">Ouagadougou, Burkina Faso</span></li>
+                <li><span class="k"><span class="fr">École</span><span class="en">School</span></span><span class="v">ISGE-BF</span></li>
+                <li><span class="k">E-mail</span><span class="v"><a href="mailto:alyakiemde@gmail.com">alyakiemde@gmail.com</a></span></li>
+                <li><span class="k"><span class="fr">Langues</span><span class="en">Languages</span></span><span class="v"><span class="fr">Français, Anglais (B2), Mooré</span><span class="en">French, English (B2), Mooré</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onglet : Compétences -->
+        <div class="tab-panel" id="tab-skills">
+          <div class="skills-grid">
+            <article class="skill-card tilt">
+              <span class="skill-icon"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+              <h4><span class="fr">Intelligence artificielle</span><span class="en">Artificial intelligence</span></h4>
+              <ul class="tags"><li>Machine Learning</li><li>Deep Learning</li><li><span class="fr">Vision par ordinateur</span><span class="en">Computer vision</span></li><li>YOLO</li></ul>
+            </article>
+            <article class="skill-card tilt">
+              <span class="skill-icon"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+              <h4><span class="fr">Programmation</span><span class="en">Programming</span></h4>
+              <ul class="tags"><li>Python</li><li>Java</li><li>C</li><li>PHP</li><li>JavaScript</li><li>TypeScript</li><li>Dart</li></ul>
+            </article>
+            <article class="skill-card tilt">
+              <span class="skill-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="11" rx="1.5"/><rect x="15" y="8" width="7" height="13" rx="1.5"/><path d="M6 19h6"/></svg></span>
+              <h4><span class="fr">Web &amp; mobile</span><span class="en">Web &amp; mobile</span></h4>
+              <ul class="tags"><li>React.js</li><li>Node.js</li><li>React Native</li><li>Flutter</li><li>Spring Boot</li></ul>
+            </article>
+            <article class="skill-card tilt">
+              <span class="skill-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+              <h4><span class="fr">Données &amp; back-end</span><span class="en">Data &amp; back-end</span></h4>
+              <ul class="tags"><li>FastAPI</li><li>MySQL</li><li>PostgreSQL</li><li>Supabase</li></ul>
+            </article>
+            <article class="skill-card tilt">
+              <span class="skill-icon"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17M12 12v2.5"/></svg></span>
+              <h4><span class="fr">Réseaux &amp; outils</span><span class="en">Networks &amp; tools</span></h4>
+              <ul class="tags"><li>VLAN</li><li>DHCP</li><li>DNS</li><li>Linux</li><li>Git</li><li>GitHub</li></ul>
+            </article>
+            <article class="skill-card tilt">
+              <span class="skill-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h.01M15 9h.01M9 15h6"/></svg></span>
+              <h4><span class="fr">Embarqué &amp; IoT</span><span class="en">Embedded &amp; IoT</span></h4>
+              <ul class="tags"><li>Raspberry Pi</li><li>ESP32</li><li><span class="fr">Caméras IP</span><span class="en">IP cameras</span></li></ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Onglet : Formation -->
+        <div class="tab-panel" id="tab-education">
+          <div class="edu-grid">
+            <article class="edu-card tilt">
+              <span class="edu-date">2025 – 2027</span>
+              <h4><span class="fr">Cycle ingénieur — Génie des Systèmes Numériques</span><span class="en">Engineering degree — Digital Systems Engineering</span></h4>
+              <p>ISGE-BF, Ouagadougou</p>
+            </article>
+            <article class="edu-card tilt">
+              <span class="edu-date">2022 – 2024</span>
+              <h4><span class="fr">DTS Réseaux et Télécommunications</span><span class="en">Technical degree — Networks &amp; Telecommunications</span></h4>
+              <p>ISGE-BF, Ouagadougou</p>
+            </article>
+            <article class="edu-card tilt">
+              <span class="edu-date">2022</span>
+              <h4><span class="fr">Baccalauréat série D</span><span class="en">High school diploma (Science)</span></h4>
+              <p><span class="fr">Collège de Jeunes Filles de Loumbila</span><span class="en">Loumbila Girls' College</span></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BANDEAU CHIFFRES (parallaxe) ============ -->
+    <section class="stats-band">
+      <div class="container stats">
+        <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-label"><span class="fr">Projets réalisés</span><span class="en">Projects built</span></span></div>
+        <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-label"><span class="fr">Hackathons &amp; challenges</span><span class="en">Hackathons &amp; challenges</span></span></div>
+        <div class="stat"><span class="stat-num" data-count="2">0</span><span class="stat-label"><span class="fr">Stages en entreprise</span><span class="en">Internships</span></span></div>
+        <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-label"><span class="fr">Langues parlées</span><span class="en">Languages spoken</span></span></div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="section-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </span>
+          <span class="ghost">Portfolio</span>
+          <h2><span class="fr">Mes projets</span><span class="en">My projects</span></h2>
+          <p class="section-sub">
+            <span class="fr">Une sélection de réalisations en IA, développement et conception.</span>
+            <span class="en">A selection of work in AI, development and design.</span>
+          </p>
+        </div>
+
+        <div class="filters reveal" id="filters">
+          <button class="filter active" data-filter="all"><span class="fr">Tous</span><span class="en">All</span></button>
+          <button class="filter" data-filter="ai"><span class="fr">IA</span><span class="en">AI</span></button>
+          <button class="filter" data-filter="web"><span class="fr">Web &amp; mobile</span><span class="en">Web &amp; mobile</span></button>
+          <button class="filter" data-filter="design"><span class="fr">Conception</span><span class="en">Design</span></button>
+        </div>
+
+        <div class="projects" id="projects">
+
+          <article class="project project-featured reveal" data-cat="ai web">
+            <figure class="project-img">
+              <img src="assets/projects/previa.jpg" alt="PREVIA : tableau de bord web, application mobile et vue caméra en direct" loading="lazy" />
+            </figure>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="badge">2026</span>
+                <span>Orange Summer Challenge</span>
+              </div>
+              <h3>PREVIA</h3>
+              <p class="project-tagline">
+                <span class="fr">Vidéosurveillance intelligente par IA</span>
+                <span class="en">AI-powered smart video surveillance</span>
+              </p>
+              <p>
+                <span class="fr">Les caméras voient, PREVIA analyse, l'utilisateur est alerté. Un nano-ordinateur analyse les flux vidéo en local (intrusion, rôdage, objet abandonné), puis déclenche les alertes sur le tableau de bord web et l'application mobile.</span>
+                <span class="en">Cameras see, PREVIA analyses, the user gets alerted. A nano-computer analyses video streams locally (intrusion, loitering, abandoned objects) and pushes alerts to the web dashboard and the mobile app.</span>
+              </p>
+              <ul class="tags"><li>React Native</li><li>React</li><li>YOLOv8</li><li>Raspberry Pi</li><li><span class="fr">Vision par ordinateur</span><span class="en">Computer vision</span></li></ul>
+              <div class="project-links">
+                <a href="https://previa-bf.com" target="_blank" rel="noopener" class="plink">
+                  <span class="fr">Site vitrine</span><span class="en">Website</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+                <a href="https://app.previa-bf.com" target="_blank" rel="noopener" class="plink plink-solid">
+                  <span class="fr">Ouvrir l'application</span><span class="en">Open the app</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+              <p class="project-note">
+                <span class="fr">Deux offres : Entreprise et Particulier. Accès de démonstration sur demande.</span>
+                <span class="en">Two plans: Business and Home. Demo access on request.</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="project reveal" data-cat="web">
+            <figure class="project-img">
+              <img src="assets/projects/unimall.jpg" alt="UniMall : catalogue en ligne par catégories avec commande sur WhatsApp" loading="lazy" />
+            </figure>
+            <div class="project-body">
+              <div class="project-meta"><span class="badge">Web</span><span><span class="fr">Site en ligne</span><span class="en">Live website</span></span></div>
+              <h3>UniMall</h3>
+              <p class="project-tagline"><span class="fr">Site vitrine d'un grand magasin à Ouagadougou</span><span class="en">Showcase website for a department store in Ouagadougou</span></p>
+              <p>
+                <span class="fr">Catalogue de produits par catégories (cosmétique, électroménager, décoration…) avec commande directe sur WhatsApp.</span>
+                <span class="en">Product catalogue by category (cosmetics, appliances, home decor…) with direct ordering via WhatsApp.</span>
+              </p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <div class="project-links">
+                <a href="https://unimall-bf.com" target="_blank" rel="noopener" class="plink">
+                  <span class="fr">Voir le site</span><span class="en">Visit site</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-cat="design">
+            <figure class="project-img">
+              <img src="assets/projects/nak2025.jpg" alt="NAK 2025 : tableau de bord de gestion des inscriptions" loading="lazy" />
+            </figure>
+            <div class="project-body">
+              <div class="project-meta"><span class="badge">2025</span><span><span class="fr">Projet académique</span><span class="en">Academic project</span></span></div>
+              <h3>NAK 2025</h3>
+              <p class="project-tagline"><span class="fr">Gestion des inscriptions des Nuits Atypiques de Koudougou</span><span class="en">Registration management for the Nuits Atypiques de Koudougou festival</span></p>
+              <p>
+                <span class="fr">Conception d'une application pour gérer les participants, prestataires, paiements et emplacements du festival : diagrammes UML, maquettes et tableau de bord.</span>
+                <span class="en">Design of an app managing the festival's participants, vendors, payments and stands: UML diagrams, mock-ups and an admin dashboard.</span>
+              </p>
+              <ul class="tags"><li>UML</li><li><span class="fr">Maquettage</span><span class="en">UI mock-ups</span></li><li>UX</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal" data-cat="ai">
+            <div class="project-cover cover-audio" aria-hidden="true">
+              <svg viewBox="0 0 120 40" class="wave"><path d="M2 20h8l3-10 4 20 4-26 4 32 4-22 4 12 4-6h8l3-8 4 16 4-20 4 24 4-14 4 6h8l3-4 4 8 4-12 4 14 4-6 4 2h8"/></svg>
+              <span class="cover-label">Mooré · Dioula · Fulfuldé</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="badge">2026</span><span>Hackathon CITADEL</span></div>
+              <h3><span class="fr">Audio Sémantique Souverain</span><span class="en">Sovereign Semantic Audio</span></h3>
+              <p class="project-tagline"><span class="fr">Recherche dans les messages vocaux en langues nationales</span><span class="en">Search across voice messages in national languages</span></p>
+              <p>
+                <span class="fr">Recherche sémantique dans des messages vocaux en mooré, dioula et fulfuldé, pour rendre l'information accessible à celles et ceux qui communiquent surtout à l'oral.</span>
+                <span class="en">Semantic search over voice messages in Mooré, Dioula and Fulfulde, making information accessible to people who mainly communicate orally.</span>
+              </p>
+              <ul class="tags"><li>Python</li><li>NLP</li><li>Speech AI</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal" data-cat="ai web">
+            <div class="project-cover cover-yikri" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="cover-icon"><path d="M2 6c3-1.5 7-1.5 10 0v14c-3-1.5-7-1.5-10 0V6ZM22 6c-3-1.5-7-1.5-10 0v14c3-1.5 7-1.5 10 0V6Z"/></svg>
+              <span class="cover-label"><span class="fr">Tuteur IA · Hors ligne</span><span class="en">AI tutor · Offline</span></span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="badge">2026</span><span><span class="fr">Projet personnel</span><span class="en">Personal project</span></span></div>
+              <h3>Yikri</h3>
+              <p class="project-tagline"><span class="fr">Application éducative avec tuteur IA</span><span class="en">Educational app with an AI tutor</span></p>
+              <p>
+                <span class="fr">Un tuteur intelligent pour accompagner les élèves, avec un mode hors ligne pour fonctionner même sans connexion internet.</span>
+                <span class="en">An AI tutor to support students, with an offline mode so it keeps working without an internet connection.</span>
+              </p>
+              <ul class="tags"><li>Flutter</li><li>Dart</li><li><span class="fr">IA</span><span class="en">AI</span></li><li>Offline-first</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal" data-cat="web">
+            <div class="project-cover cover-web" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="cover-icon"><rect x="2" y="3" width="20" height="16" rx="2"/><path d="M2 8h20M6 5.5h.01M9 5.5h.01M8 13l-2 2 2 2M16 13l2 2-2 2M13 12l-2 6"/></svg>
+              <span class="cover-label"><span class="fr">Épargne collective · PHP</span><span class="en">Community savings · PHP</span></span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="badge">Web</span><span><span class="fr">Application web</span><span class="en">Web app</span></span></div>
+              <h3>Tontine</h3>
+              <p class="project-tagline"><span class="fr">Gestion d'épargne collective</span><span class="en">Community savings management</span></p>
+              <p>
+                <span class="fr">Une plateforme pour gérer les membres, les cotisations et les tours de bénéficiaires d'une tontine.</span>
+                <span class="en">A platform to manage a tontine's members, contributions and payout rounds.</span>
+              </p>
+              <ul class="tags"><li>PHP</li><li>HTML</li><li>CSS</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <p class="more reveal">
+          <a href="https://github.com/Alya351" target="_blank" rel="noopener" class="btn btn-dark">
+            <span class="fr">Voir tout mon code sur GitHub</span><span class="en">See all my code on GitHub</span> →
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PARCOURS ============ -->
+    <section class="section section-dark" id="journey">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="section-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 13h18M10 13v2h4v-2"/></svg>
+          </span>
+          <span class="ghost"><span class="fr">Parcours</span><span class="en">Journey</span></span>
+          <h2><span class="fr">Expériences</span><span class="en">Experience</span></h2>
+          <p class="section-sub">
+            <span class="fr">Stages et expériences professionnelles.</span>
+            <span class="en">Internships and professional experience.</span>
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <div class="tl-card">
+              <span class="tl-date"><span class="fr">Févr. – mars 2025</span><span class="en">Feb – Mar 2025</span></span>
+              <h4><span class="fr">Stagiaire réseaux</span><span class="en">Network intern</span></h4>
+              <p class="tl-place">Vivendi Africa</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-card">
+              <span class="tl-date"><span class="fr">Mai – juil. 2024</span><span class="en">May – Jul 2024</span></span>
+              <h4><span class="fr">Stagiaire technicienne</span><span class="en">Technician intern</span></h4>
+              <p class="tl-place">SANCFIS FASO</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ DISTINCTIONS ============ -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="section-icon">
+            <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+          </span>
+          <span class="ghost"><span class="fr">Distinctions</span><span class="en">Achievements</span></span>
+          <h2><span class="fr">Distinctions &amp; certifications</span><span class="en">Achievements &amp; certifications</span></h2>
+          <p class="section-sub">
+            <span class="fr">Hackathons, challenges et formations complémentaires.</span>
+            <span class="en">Hackathons, challenges and additional training.</span>
+          </p>
+        </div>
+
+        <div class="achv-grid">
+          <article class="achv tilt reveal">
+            <span class="achv-icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="achv-year">2026</span>
+            <h4>Orange Summer Challenge</h4>
+            <p><span class="fr">Développement de PREVIA, solution de vidéosurveillance par IA.</span><span class="en">Built PREVIA, an AI video-surveillance solution.</span></p>
+          </article>
+          <article class="achv tilt reveal">
+            <span class="achv-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg></span>
+            <span class="achv-year">2026</span>
+            <h4><span class="fr">CITADEL Summer School en IA</span><span class="en">CITADEL AI Summer School</span></h4>
+            <p><span class="fr">Formation en IA et hackathon : Audio Sémantique Souverain.</span><span class="en">AI training and hackathon: Sovereign Semantic Audio.</span></p>
+          </article>
+          <article class="achv tilt reveal">
+            <span class="achv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
+            <span class="achv-year">2026</span>
+            <h4>UNESCO Youth Hackathon</h4>
+            <p><span class="fr">Participation au hackathon jeunesse de l'UNESCO.</span><span class="en">Took part in the UNESCO youth hackathon.</span></p>
+          </article>
+          <article class="achv tilt reveal">
+            <span class="achv-icon"><svg viewBox="0 0 24 24"><path d="M4 5h7M7.5 3v2M5 9c1 3 4 5 6 5M10 5c-1 4-3 7-6 9M13 21l4-10 4 10M14.5 17.5h5"/></svg></span>
+            <span class="achv-year">2025</span>
+            <h4><span class="fr">Anglais intensif</span><span class="en">Intensive English</span></h4>
+            <p><span class="fr">Programme d'immersion à Accra, Ghana (niveau B2).</span><span class="en">Immersion programme in Accra, Ghana (B2 level).</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section-dark contact" id="contact">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="section-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+          </span>
+          <span class="ghost">Contact</span>
+          <h2><span class="fr">Travaillons ensemble</span><span class="en">Let's work together</span></h2>
+          <p class="section-sub">
+            <span class="fr">Stage, bourse ou collaboration : écrivez-moi.</span>
+            <span class="en">Internship, scholarship or collaboration: get in touch.</span>
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info">
+            <a class="contact-card" href="mailto:alyakiemde@gmail.com">
+              <span class="ci-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span><strong>E-mail</strong><span>alyakiemde@gmail.com</span></span>
+            </a>
+            <a class="contact-card" href="https://github.com/Alya351" target="_blank" rel="noopener">
+              <span class="ci-icon"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+              <span><strong>GitHub</strong><span>github.com/Alya351</span></span>
+            </a>
+            <div class="contact-card">
+              <span class="ci-icon"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <span><strong><span class="fr">Localisation</span><span class="en">Location</span></strong><span>Ouagadougou, Burkina Faso</span></span>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="field">
+              <input type="text" id="cf-name" required placeholder=" " />
+              <label for="cf-name"><span class="fr">Votre nom</span><span class="en">Your name</span></label>
+            </div>
+            <div class="field">
+              <input type="text" id="cf-subject" required placeholder=" " />
+              <label for="cf-subject"><span class="fr">Objet</span><span class="en">Subject</span></label>
+            </div>
+            <div class="field">
+              <textarea id="cf-message" rows="5" required placeholder=" "></textarea>
+              <label for="cf-message">Message</label>
+            </div>
+            <button type="submit" class="btn btn-accent btn-block">
+              <span class="fr">Envoyer le message</span><span class="en">Send message</span>
+            </button>
+            <p class="form-note">
+              <span class="fr">Le bouton ouvre votre messagerie avec le message prérempli.</span>
+              <span class="en">The button opens your email app with the message pre-filled.</span>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo">Alya Kiemde</a>
+      <p>© <span id="year">2026</span> Alya KIEMDE · Ouagadougou, Burkina Faso</p>
+    </div>
+  </footer>
+
+  <a href="#home" class="to-top" id="toTop" aria-label="Retour en haut">
+    <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
