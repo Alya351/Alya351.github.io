@@ -42,18 +42,6 @@ document.getElementById("langToggle").addEventListener("click", () => {
   setLang(root.lang === "fr" ? "en" : "fr");
 });
 
-// ---------- Heure en direct à Ouagadougou ----------
-(function ouagaClock() {
-  const el = document.getElementById("ouagaTime");
-  if (!el) return;
-  const fmt = new Intl.DateTimeFormat("fr-FR", {
-    timeZone: "Africa/Ouagadougou", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
-  });
-  const tick = () => { el.textContent = fmt.format(new Date()); };
-  tick();
-  setInterval(tick, 1000);
-})();
-
 // ---------- Texte qui s'écrit tout seul ----------
 const words = {
   fr: ["des applications web.", "des applications mobiles.", "des solutions d'IA.", "des systèmes et réseaux.", "de l'impact local."],
