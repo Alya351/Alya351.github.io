@@ -352,6 +352,7 @@ html[lang="en"] .fr { display: none !important; }
 }
 .cover-audio { background: linear-gradient(135deg, #1f2633, #3a2a1a); }
 .cover-yikri { background: linear-gradient(135deg, #243042, #1d3b36); }
+.cover-nak   { background: linear-gradient(135deg, #2a2233, #3a2420); }
 .cover-web   { background: linear-gradient(135deg, #2b2440, #242a35); }
 .cover-icon { position: relative; font-size: 4.6rem; color: var(--accent); stroke-width: 1.4; transition: transform .5s; }
 .wave { position: relative; width: 70%; height: auto; color: var(--accent); stroke-width: 1.6; }
