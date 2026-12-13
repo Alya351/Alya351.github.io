@@ -140,6 +140,23 @@ html[lang="en"] .fr { display: none !important; }
 }
 .hero-content { position: relative; z-index: 2; padding: 120px 0 90px; max-width: 860px; }
 
+.hero-clock {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px;
+  padding: 7px 16px; border-radius: 999px; font-size: .9rem; font-weight: 500; color: #dfe3ea;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; animation: rise .9s 0s forwards;
+}
+.clock-time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--white); letter-spacing: .03em; }
+.clock-tz { font-size: .72rem; color: #9aa3b2; letter-spacing: .08em; }
+.clock-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.clock-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent);
+  animation: clockPulse 2s ease-out infinite;
+}
+@keyframes clockPulse { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .clock-dot::after { animation: none; } }
+
 .hero-eyebrow {
   font-family: var(--display); color: #b9c0cc; font-size: 1.15rem; letter-spacing: .06em;
   margin-bottom: 6px; opacity: 0; animation: rise .9s .1s forwards;
